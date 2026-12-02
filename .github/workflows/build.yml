@@ -1,0 +1,44 @@
+# Builds the Windows programs into windows/, checks that they reproduce the paper's numbers,
+# and commits them to the repository. Runs on every push that changes src/ (and by hand).
+name: build-windows
+on:
+  push:
+    paths: ["src/**", "build/**", ".github/workflows/build.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-gcc
+      - name: Build (same flags as build/build_linux.sh)
+        run: |
+          F="-O3 -march=x86-64-v3 -std=c++17 -static"
+          mkdir -p windows
+          for f in src/algorithms/*.cpp; do g++ $F -o "windows/$(basename "$f" .cpp).exe" "$f"; done
+          g++ $F -Wno-unknown-pragmas -o windows/eq1_birsak.exe src/eq1_birsak.cpp
+          g++ $F -o windows/eq1_baseline.exe src/eq1_baseline.cpp
+          g++ $F -o windows/eq1_marks.exe src/eq1_marks.cpp
+          g++ -O2 -std=c++17 -static -pthread -o windows/StringArt.exe src/stringart.cpp
+      - name: Check against the paper (quick set, the fast methods; every picture must match)
+        run: |
+          for k in A13 A137 A108 Eq1 Eq1_marks; do
+            ./windows/StringArt.exe --images quick --method $k --yes
+            if grep -q ",no," "results/quick/$k/results.csv"; then echo "MISMATCH in $k"; cat "results/quick/$k/results.csv"; exit 1; fi
+          done
+          echo "all pictures match the paper"
+      - name: Commit the Windows programs
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add windows/*.exe
+          git commit -m "Windows programs, built and checked by GitHub Actions [skip ci]" || echo "nothing to commit"
+          git push

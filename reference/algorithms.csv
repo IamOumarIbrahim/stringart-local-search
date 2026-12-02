@@ -1,0 +1,8 @@
+algorithm,name,source,program,role
+A64,c78_nbrs_30k,src/algorithms/a64_lowest_error.cpp,a64_lowest_error,lowest error
+A63,c77_nbrs_only,src/algorithms/a63_best_tradeoff.cpp,a63_best_tradeoff,best balance
+A13,c19_quick_ruin,src/algorithms/a13_same_work.cpp,a13_same_work,lowest error at no more checks than the greedy method
+A137,c154_d_early_relax,src/algorithms/a137_five_times_fewer.cpp,a137_five_times_fewer,lowest error at >= 5x fewer checks
+A108,c130_sample4,src/algorithms/a108_ten_times_fewer.cpp,a108_ten_times_fewer,lowest error at >= 10x fewer checks
+Eq1,eq8_conv,src/eq1_baseline.cpp,eq1_baseline,greedy method of Birsak et al.
+Eq1_marks,c24_changed_only,src/eq1_marks.cpp,eq1_marks,"greedy method with change marks, same solution"

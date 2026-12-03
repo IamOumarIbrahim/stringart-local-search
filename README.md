@@ -1,5 +1,7 @@
 # Pair gains for escaping one-flip greedy optima in binary least squares
 
+[![Download paper (PDF)](https://img.shields.io/badge/Download-Paper%20(PDF)-red?logo=adobeacrobatreader&logoColor=white)](https://github.com/IamOumarIbrahim/stringart-local-search/raw/main/docs/Pair_Gains_Greedy_Optima.pdf)
+
 Code, data and results for every number of the paper ([PDF](docs/Pair_Gains_Greedy_Optima.pdf)).
 
 A greedy method that flips one variable at a time stops where no single flip helps. Only a
